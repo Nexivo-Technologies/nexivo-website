@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #F5F1EA;
+  --bg-surface: #FBF8F3;
+  --bg-warm: #F5F1EA;
+  --text-primary: #111111;
+  --text-secondary: #5F5F5F;
+  --accent-gold: #C89B3C;
+  --accent-gold-hover: #A97A26;
+  --border-muted: #E7E2DA;
+}
+
+.dark {
+  --bg-main: #0C0E12;
+  --bg-surface: #14171D;
+  --bg-warm: #0C0E12;
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --accent-gold: #D4AF37;
+  --accent-gold-hover: #E5C158;
+  --border-muted: #232730;
+}
+
+@theme {
+  --color-background: var(--bg-main);
+  --color-surface: var(--bg-surface);
+  --color-surface-dim: var(--bg-surface);
+  --color-surface-bright: var(--bg-surface);
+  --color-on-surface: var(--text-primary);
+  --color-on-surface-variant: var(--text-secondary);
+  --color-primary: var(--accent-gold);
+  --color-on-primary: #ffffff;
+  --color-secondary: var(--text-secondary);
+  --color-on-background: var(--text-primary);
+  --color-warm-bg: var(--bg-warm);
+  --color-ink-black: var(--text-primary);
+  --color-botanical-green: var(--accent-gold);
+  --color-botanical-green-hover: var(--accent-gold-hover);
+  --color-border-muted: var(--border-muted);
+
+  /* Border radius - 8px system */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Font Families */
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Spacing - 8px system */
+  --spacing-mobile-margin: 24px;
+  --spacing-gutter: 32px;
+  --spacing-container-max: 1280px;
+  --spacing-section-padding: 96px;
+  --spacing-base: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Material symbols override */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Scribble utilities */
+.scribble-accent {
+  position: absolute;
+  pointer-events: none;
+}
+
+.scribble-animation {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: dash 3s linear forwards;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.scribble-underline {
+  background-image: url("data:image/svg+xml,%3Csvg width='164' height='12' viewBox='0 0 164 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 10C30 4 134 -2 162 6' stroke='%23C89B3C' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom;
+  padding-bottom: 8px;
+}
+
+/* Bento card standard */
+.bento-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid #E7E2DA;
+  background-color: #FFFFFF;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: #C89B3C;
+  box-shadow: 0 12px 30px rgba(200, 155, 60, 0.08);
+}
+
+/* Editorial input layout */
+.editorial-input {
+  border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+  background: transparent;
+  transition: border-color 0.3s ease;
+}
+
+.editorial-input:focus {
+  border-bottom-color: #C89B3C;
+  outline: none;
+}
+
+/* Clean scroll reveal entries */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FBF8F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C89B3C;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A97A26;
+}
+
+/* Premium Button Overlay */
+.gradient-shifting-overlay {
+  background: linear-gradient(135deg, #C89B3C, #A97A26);
+  background-size: 100% 100%;
+}
+
+/* Secondary bar ticker marquee */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Capability strip marquee for service pages */
+.animate-marquee {
+  animation: ticker 28s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: ticker 40s linear infinite;
+}
+
+/* Premium global button hover slide-up gold gradient */
+.premium-btn-anim {
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.premium-btn-anim::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background: linear-gradient(135deg, #C89B3C, #A97A26);
+  z-index: -1;
+  transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-btn-anim:hover::before {
+  height: 100%;
+}
+
+.premium-btn-anim:hover {
+  color: #FFFFFF !important;
+}
